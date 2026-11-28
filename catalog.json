@@ -17,12 +17,18 @@
         {
           "hostPath": "/volume1/docker/openbot/data",
           "containerPath": "/data",
-          "readOnly": false
+          "readOnly": false,
+          "chown": "1000:1000"
         }
       ],
       "restartPolicy": "unless-stopped",
+      "shmSize": "1g",
+      "securityOpt": [
+        "seccomp=https://raw.githubusercontent.com/nightly-labs/openbot/main/docker/seccomp.json",
+        "no-new-privileges:true"
+      ],
       "documentation": "https://github.com/nightly-labs/openbot",
-      "instructions": "After starting the container, authenticate via terminal: docker exec -it <container_name> openbot login. For full Electron sandbox support, see apps/openbot/README.md regarding seccomp.json and shm_size: 1g."
+      "instructions": "After starting the container, authenticate via terminal: docker exec -it <container_name> openbot login."
     },
     {
       "id": "rakazo",
