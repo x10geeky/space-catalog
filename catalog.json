@@ -1,0 +1,73 @@
+{
+  "name": "Space Catalog",
+  "apps": [
+    {
+      "id": "openbot",
+      "name": "openbot",
+      "title": "OpenBot",
+      "description": "Local-first self-hosted workspace for persistent AI teammates and sandboxed browser automation.",
+      "category": "AI & Machine Learning",
+      "publisher": "Nightly Labs",
+      "version": "latest",
+      "image": "ghcr.io/nightly-labs/openbot",
+      "tag": "latest",
+      "iconUrl": "https://openbot.run/favicon.ico",
+      "architectures": ["amd64", "arm64"],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/openbot/data",
+          "containerPath": "/data",
+          "readOnly": false
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://github.com/nightly-labs/openbot",
+      "instructions": "After starting the container, authenticate via terminal: docker exec -it <container_name> openbot login. For full Electron sandbox support, see apps/openbot/README.md regarding seccomp.json and shm_size: 1g."
+    },
+    {
+      "id": "rakazo",
+      "name": "rakazo",
+      "title": "Rakazo",
+      "description": "Open-source self-hosted AI agent platform for persistent AI teammates with memory, routines, and isolated sandboxes.",
+      "category": "AI & Machine Learning",
+      "publisher": "elie222",
+      "version": "latest",
+      "image": "ghcr.io/elie222/rakazo/app",
+      "tag": "latest",
+      "iconUrl": "https://rakazo.com/favicon.ico",
+      "webUiPort": 5173,
+      "webUiPath": "/",
+      "architectures": ["amd64", "arm64"],
+      "ports": [
+        {
+          "hostPort": 5173,
+          "containerPort": 5173,
+          "protocol": "tcp",
+          "description": "Rakazo Web UI"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/rakazo/data",
+          "containerPath": "/data",
+          "readOnly": false
+        }
+      ],
+      "environment": [
+        {
+          "key": "NODE_ENV",
+          "value": "production",
+          "label": "Node Environment"
+        },
+        {
+          "key": "RAKAZO_HOST",
+          "value": "localhost",
+          "label": "Public Hostname"
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://github.com/elie222/rakazo",
+      "instructions": "Rakazo requires a multi-container stack (Postgres, API, Worker, Supervisor, Web). Use apps/rakazo/ for full Compose deployment."
+    }
+  ]
+}
