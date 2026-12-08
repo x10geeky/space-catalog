@@ -1,0 +1,12 @@
+services:
+  open-bot:
+    image: ghcr.io/copilotkit/openbot:latest
+    container_name: open-bot
+    restart: unless-stopped
+    ports:
+      - "3010:3010"
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - /volume1/docker/open-bot/data:/data

@@ -1,0 +1,15 @@
+services:
+  hermes-agent:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes-agent
+    restart: unless-stopped
+    command: ["gateway", "run"]
+    ports:
+      - "9119:9119"
+      - "8642:8642"
+    environment:
+      - HERMES_DASHBOARD=1
+      - HERMES_UID=${HERMES_UID:-1000}
+      - HERMES_GID=${HERMES_GID:-1000}
+    volumes:
+      - /volume1/docker/hermes-agent/data:/opt/data

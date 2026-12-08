@@ -21,6 +21,10 @@ Apps in `catalog.json` follow the canonical App Space categories:
 | --- | --- | --- | --- |
 | **OpenBot** (`openbot.run`) | `AI & Machine Learning` | Single container (`ghcr.io/nightly-labs/openbot:latest`) | [nightly-labs/openbot](https://github.com/nightly-labs/openbot) |
 | **Rakazo** (`rakazo.com`) | `AI & Machine Learning` | Multi-container stack (`postgres`, `api`, `worker`, `supervisor`, `web`) | [elie222/rakazo](https://github.com/elie222/rakazo) |
+| **Hermes Agent** | `AI & Machine Learning` | Single container (`nousresearch/hermes-agent:latest`) | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
+| **OpenClaw** | `AI & Machine Learning` | Single container (`ghcr.io/openclaw/openclaw:latest`) | [openclaw/openclaw](https://github.com/openclaw/openclaw) |
+| **OpenBot** (`open.bot` / CopilotKit) | `AI & Machine Learning` | Multi-container stack (`ghcr.io/copilotkit/openbot:latest`) | [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) |
+| **Tailscale** | `Network` | Host-network VPN (`tailscale/tailscale:latest`) | [tailscale.com](https://tailscale.com/kb/1282/docker/) |
 
 ## Usage with App Space
 

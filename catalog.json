@@ -74,6 +74,214 @@
       "restartPolicy": "unless-stopped",
       "documentation": "https://github.com/elie222/rakazo",
       "instructions": "Rakazo requires a multi-container stack (Postgres, API, Worker, Supervisor, Web). Use apps/rakazo/ for full Compose deployment."
+    },
+    {
+      "id": "hermes-agent",
+      "name": "hermes-agent",
+      "title": "Hermes Agent",
+      "description": "Self-improving autonomous AI agent by Nous Research with persistent memory, skill creation, and built-in dashboard.",
+      "category": "AI & Machine Learning",
+      "publisher": "Nous Research",
+      "version": "latest",
+      "image": "nousresearch/hermes-agent",
+      "tag": "latest",
+      "iconUrl": "https://github.com/NousResearch.png",
+      "webUiPort": 9119,
+      "webUiPath": "/",
+      "architectures": ["amd64", "arm64"],
+      "ports": [
+        {
+          "hostPort": 9119,
+          "containerPort": 9119,
+          "protocol": "tcp",
+          "description": "Hermes Dashboard Web UI"
+        },
+        {
+          "hostPort": 8642,
+          "containerPort": 8642,
+          "protocol": "tcp",
+          "description": "Hermes Gateway API"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/hermes-agent/data",
+          "containerPath": "/opt/data",
+          "readOnly": false,
+          "chown": "1000:1000"
+        }
+      ],
+      "environment": [
+        {
+          "key": "HERMES_DASHBOARD",
+          "value": "1",
+          "label": "Enable Dashboard"
+        },
+        {
+          "key": "HERMES_UID",
+          "value": "1000",
+          "label": "User ID"
+        },
+        {
+          "key": "HERMES_GID",
+          "value": "1000",
+          "label": "Group ID"
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://github.com/NousResearch/hermes-agent",
+      "instructions": "Mount persistent data to /opt/data (not /opt/hermes). Run `docker exec -it <container_name> hermes setup` or add your LLM API keys to /opt/data/.env."
+    },
+    {
+      "id": "openclaw",
+      "name": "openclaw",
+      "title": "OpenClaw",
+      "description": "Open-source autonomous personal AI assistant and gateway with multi-channel messaging, skills, and workspace automation.",
+      "category": "AI & Machine Learning",
+      "publisher": "OpenClaw",
+      "version": "latest",
+      "image": "ghcr.io/openclaw/openclaw",
+      "tag": "latest",
+      "iconUrl": "https://openclaw.ai/favicon.ico",
+      "webUiPort": 18789,
+      "webUiPath": "/",
+      "architectures": ["amd64", "arm64"],
+      "ports": [
+        {
+          "hostPort": 18789,
+          "containerPort": 18789,
+          "protocol": "tcp",
+          "description": "OpenClaw Gateway & Web UI"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/openclaw/config",
+          "containerPath": "/home/node/.openclaw",
+          "readOnly": false,
+          "chown": "1000:1000"
+        },
+        {
+          "hostPath": "/volume1/docker/openclaw/workspace",
+          "containerPath": "/home/node/.openclaw/workspace",
+          "readOnly": false,
+          "chown": "1000:1000"
+        }
+      ],
+      "environment": [
+        {
+          "key": "OPENCLAW_STATE_DIR",
+          "value": "/home/node/.openclaw",
+          "label": "State Directory"
+        },
+        {
+          "key": "OPENCLAW_GATEWAY_PORT",
+          "value": "18789",
+          "label": "Gateway Port"
+        },
+        {
+          "key": "OPENCLAW_GATEWAY_TOKEN",
+          "value": "",
+          "label": "Gateway Auth Token",
+          "secret": true
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://github.com/openclaw/openclaw",
+      "instructions": "Set OPENCLAW_GATEWAY_TOKEN before exposing on LAN and configure your model provider API keys."
+    },
+    {
+      "id": "open-bot",
+      "name": "open-bot",
+      "title": "OpenBot (open.bot)",
+      "description": "Self-hostable modular AI coworker workspace built on CopilotKit and the AG-UI protocol with sandboxed browser and tool execution.",
+      "category": "AI & Machine Learning",
+      "publisher": "CopilotKit",
+      "version": "latest",
+      "image": "ghcr.io/copilotkit/openbot",
+      "tag": "latest",
+      "iconUrl": "https://open.bot/favicon.ico",
+      "webUiPort": 3010,
+      "webUiPath": "/",
+      "architectures": ["amd64", "arm64"],
+      "ports": [
+        {
+          "hostPort": 3010,
+          "containerPort": 3010,
+          "protocol": "tcp",
+          "description": "OpenBot Web UI"
+        },
+        {
+          "hostPort": 3001,
+          "containerPort": 3001,
+          "protocol": "tcp",
+          "description": "CopilotKit Runtime & API Server"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/open-bot/data",
+          "containerPath": "/data",
+          "readOnly": false
+        }
+      ],
+      "environment": [
+        {
+          "key": "NODE_ENV",
+          "value": "production",
+          "label": "Node Environment"
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://github.com/CopilotKit/OpenBot",
+      "instructions": "Full OpenBot (open.bot) stack uses multiple services (app, server, agent-computer, supervisor, PostgreSQL). Refer to the official repository docker-compose.yml for full multi-container deployment."
+    },
+    {
+      "id": "tailscale",
+      "name": "tailscale",
+      "title": "Tailscale",
+      "description": "Zero-config mesh VPN built on WireGuard for securely connecting devices, NAS services, and private networks.",
+      "category": "Network",
+      "publisher": "Tailscale",
+      "version": "latest",
+      "image": "tailscale/tailscale",
+      "tag": "latest",
+      "iconUrl": "https://tailscale.com/favicon.ico",
+      "networkMode": "host",
+      "architectures": ["amd64", "arm64"],
+      "volumes": [
+        {
+          "hostPath": "/volume1/docker/tailscale/state",
+          "containerPath": "/var/lib/tailscale",
+          "readOnly": false
+        }
+      ],
+      "environment": [
+        {
+          "key": "TS_AUTHKEY",
+          "value": "",
+          "label": "Tailscale Auth Key",
+          "secret": true
+        },
+        {
+          "key": "TS_STATE_DIR",
+          "value": "/var/lib/tailscale",
+          "label": "State Directory"
+        },
+        {
+          "key": "TS_ACCEPT_DNS",
+          "value": "true",
+          "label": "Accept Tailscale DNS"
+        },
+        {
+          "key": "TS_ROUTES",
+          "value": "",
+          "label": "Advertised Subnet Routes (optional)"
+        }
+      ],
+      "restartPolicy": "unless-stopped",
+      "documentation": "https://tailscale.com/kb/1282/docker/",
+      "instructions": "Tailscale requires NET_ADMIN/NET_RAW capabilities and /dev/net/tun for kernel TUN mode. Use apps/tailscale/docker-compose.yaml for full Compose import."
     }
   ]
 }
